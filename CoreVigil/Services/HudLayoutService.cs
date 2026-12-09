@@ -5,7 +5,7 @@ namespace CoreVigil.Services
 {
     /// <summary>
     /// Selecciona un perfil visual apropiado para el HUD
-    /// según el área útil y la escala DPI de la pantalla.
+    /// segun el area util y la escala DPI de la pantalla.
     /// </summary>
     public sealed class HudLayoutService
     {
@@ -20,62 +20,76 @@ namespace CoreVigil.Services
             DpiScale dpi =
                 VisualTreeHelper.GetDpi(window);
 
-            double effectiveWidth =
-                workArea.Width / dpi.DpiScaleX;
-
-            double effectiveHeight =
-                workArea.Height / dpi.DpiScaleY;
-
             bool requiresCompactLayout =
-                effectiveWidth < 1200.0 ||
-                effectiveHeight < 720.0 ||
+                workArea.Width < 1200.0 ||
+                workArea.Height < 720.0 ||
                 dpi.DpiScaleX >= 1.50 ||
                 dpi.DpiScaleY >= 1.50;
 
             if (requiresCompactLayout)
             {
+                const double outerMargin = 8.0;
+                const double contentWidth = 330.0;
+                const double contentHeight = 438.0;
+
                 return new HudLayoutProfile
                 {
                     Mode = HudLayoutMode.Compact,
-                    WindowWidth = 320.0,
-                    WindowHeight = 390.0,
-                    ContentWidth = 330.0,
-                    ContentHeight = 438.0,
-                    OuterMargin = 8.0,
+                    WindowWidth =
+                        contentWidth + (outerMargin * 2.0),
+                    WindowHeight =
+                        contentHeight + (outerMargin * 2.0),
+                    ContentWidth = contentWidth,
+                    ContentHeight = contentHeight,
+                    OuterMargin = outerMargin,
                     PanelPadding = 14.0,
                     DpiScale = dpi.DpiScaleX
                 };
             }
 
             bool supportsSpaciousLayout =
-                effectiveWidth >= 1800.0 &&
-                effectiveHeight >= 1000.0 &&
+                workArea.Width >= 1800.0 &&
+                workArea.Height >= 1000.0 &&
                 dpi.DpiScaleX <= 1.25 &&
                 dpi.DpiScaleY <= 1.25;
 
             if (supportsSpaciousLayout)
             {
+                const double outerMargin = 18.0;
+                const double contentWidth = 404.0;
+                const double contentHeight = 438.0;
+
                 return new HudLayoutProfile
                 {
                     Mode = HudLayoutMode.Spacious,
-                    WindowWidth = 450.0,
-                    WindowHeight = 485.0,
-                    ContentWidth = 404.0,
-                    ContentHeight = 438.0,
-                    OuterMargin = 18.0,
+                    WindowWidth =
+                        contentWidth + (outerMargin * 2.0),
+                    WindowHeight =
+                        contentHeight + (outerMargin * 2.0),
+                    ContentWidth = contentWidth,
+                    ContentHeight = contentHeight,
+                    OuterMargin = outerMargin,
                     PanelPadding = 22.0,
                     DpiScale = dpi.DpiScaleX
                 };
             }
 
+            const double standardOuterMargin = 14.0;
+            const double standardContentWidth = 404.0;
+            const double standardContentHeight = 438.0;
+
             return new HudLayoutProfile
             {
                 Mode = HudLayoutMode.Standard,
-                WindowWidth = 432.0,
-                WindowHeight = 466.0,
-                ContentWidth = 404.0,
-                ContentHeight = 438.0,
-                OuterMargin = 14.0,
+                WindowWidth =
+                    standardContentWidth +
+                    (standardOuterMargin * 2.0),
+                WindowHeight =
+                    standardContentHeight +
+                    (standardOuterMargin * 2.0),
+                ContentWidth = standardContentWidth,
+                ContentHeight = standardContentHeight,
+                OuterMargin = standardOuterMargin,
                 PanelPadding = 18.0,
                 DpiScale = dpi.DpiScaleX
             };
