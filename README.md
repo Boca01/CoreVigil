@@ -43,7 +43,7 @@ El proyecto separa responsabilidades en las siguientes areas:
 - UI/: VigilUI y sus parciales para HUD, modos visuales, opacidad y persistencia.
 - CoreVigil.Tests/: pruebas automatizadas de logica determinista y contratos estables.
 
-Para mas detalle consulta docs/ARCHITECTURE.md.
+Para mas detalle consulta CoreVigil/Docs/ARCHITECTURE.md.
 
 ## HUD
 
@@ -63,7 +63,7 @@ Las posiciones Full y Mini se guardan de forma independiente.
 
 La bandeja incluye la opcion `Opacidad...`. Abre un selector temporal con porcentaje y deslizador. El cambio se aplica en tiempo real al fondo de Full y Mini sin reducir la legibilidad de controles y textos. El selector puede moverse desde su cabecera y conserva tanto la opacidad elegida como su posicion personalizada.
 
-Consulta docs/HUD.md.
+Consulta CoreVigil/Docs/HUD.md.
 
 ## Capturas
 
@@ -99,7 +99,7 @@ La linea base actual es de 43/43 pruebas correctas:
 
 Las pruebas de archivos utilizan rutas temporales para no modificar la configuracion ni los logs reales de CoreVigil.
 
-Consulta docs/TESTING.md.
+Consulta CoreVigil/Docs/TESTING.md.
 
 ## Compilacion y pruebas
 
