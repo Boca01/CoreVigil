@@ -2,6 +2,36 @@
 
 Este documento explica por qué se realizaron ciertos cambios en CoreVigil, qué comportamiento buscan y cómo verificarlos. No sustituye a la documentación de arquitectura ni a las pruebas automatizadas.
 
+## Correccion del layout para escalado DPI
+
+### Problema
+
+El HUD podia mostrarse con dimensiones incorrectas o contenido recortado en otros equipos. El problema se reprodujo en un equipo con pantalla de 1920 x 1080 y escala de Windows al 125 %.
+
+### Causa tecnica
+
+`HudLayoutService` obtenia el area util de la pantalla y volvia a dividir sus dimensiones entre la escala DPI antes de seleccionar el perfil visual. Esto reducia artificialmente el area utilizada para decidir entre los perfiles Compact, Standard y Spacious.
+
+Ademas, algunos perfiles definian el ancho y alto de la ventana independientemente del tamano de su contenido y sus margenes.
+
+### Decision
+
+La seleccion del perfil utiliza directamente el area util recibida por WPF y conserva la escala DPI como criterio adicional.
+
+El ancho y alto de cada perfil se calculan a partir del tamano del contenido mas sus margenes exteriores.
+
+### Efecto esperado
+
+El HUD conserva espacio suficiente para su contenido y evita aplicar dos veces la escala DPI durante la seleccion del layout.
+
+### Validacion
+
+La correccion se compilo, publico y probo en el equipo donde se reproducia el problema, con resolucion de 1920 x 1080 y escala de Windows al 125 %. El HUD se mostro correctamente despues del cambio.
+
+### Limites pendientes
+
+Esta validacion no sustituye las pruebas reales con varios monitores, DPI mixto entre pantallas, cambio de pantalla durante la ejecucion o restauracion cuando una pantalla deja de estar disponible.
+
 ## Muestreo de procesos fuera del hilo de interfaz
 
 ### Problema

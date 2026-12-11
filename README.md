@@ -65,6 +65,20 @@ La bandeja incluye la opcion `Opacidad...`. Abre un selector temporal con porcen
 
 Consulta docs/HUD.md.
 
+## Capturas
+
+### HUD Full
+
+El modo Full presenta la telemetria principal de CoreVigil y la vista de Actividad CPU.
+
+![CoreVigil HUD Full](CoreVigil/Docs/Images/ModeFull.png)
+
+### HUD Mini
+
+El modo Mini conserva CPU y RAM en una presentacion compacta para telemetria de un vistazo.
+
+![CoreVigil HUD Mini](CoreVigil/Docs/Images/ModeMini.png)
+
 ## Diagnostico interno
 
 El diagnostico puede activarse desde la bandeja. Registra muestras de ejecucion en CSV para observar el coste propio de CoreVigil y detectar tendencias antes de optimizar.
@@ -107,13 +121,14 @@ La linea base validada al preparar la publicacion publica es de 43/43 pruebas co
 
 ## Documentacion
 
-- docs/ARCHITECTURE.md: arquitectura y responsabilidades.
-- docs/HUD.md: HUD Full, Mini, opacidad y persistencia visual.
-- docs/DIAGNOSTICS.md: diagnostico interno y logs.
-- docs/TESTING.md: validaciones manuales, prolongadas y automatizadas.
-- docs/MEJORAS_Y_DECISIONES.md: motivo de las mejoras, mutex, cancelacion, diagnostico y Alt+Tab.
-- docs/ROADMAP.md: prioridades futuras.
-- docs/CHANGELOG.md: cambios notables bajo Keep a Changelog 1.1.0.
+- CoreVigil/Docs/ARCHITECTURE.md: arquitectura y responsabilidades.
+- CoreVigil/Docs/HUD.md: HUD Full, Mini, opacidad y persistencia visual.
+- CoreVigil/Docs/DIAGNOSTICS.md: diagnostico interno y logs.
+- CoreVigil/Docs/TESTING.md: validaciones manuales, prolongadas y automatizadas.
+- CoreVigil/Docs/MEJORAS_Y_DECISIONES.md: motivo de las mejoras, mutex, cancelacion, diagnostico y Alt+Tab.
+- CoreVigil/Docs/IDEAS.md: propuestas y oportunidades de mejora todavia no aprobadas para implementacion.
+- CoreVigil/Docs/ROADMAP.md: prioridades futuras.
+- CoreVigil/Docs/CHANGELOG.md: cambios notables bajo Keep a Changelog 1.1.0.
 
 ## Contribuciones
 

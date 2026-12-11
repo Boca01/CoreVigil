@@ -155,6 +155,14 @@ Validado en el entorno disponible con un solo monitor:
 - cambio entre Full y Mini funcional;
 - restauracion despues de reiniciar sin dejar el HUD fuera del area visible.
 
+#### Validacion adicional en un segundo equipo
+
+La correccion posterior del layout para escalado DPI se valido manualmente en un segundo equipo con resolucion de 1920 x 1080 y escala de Windows al 125 %.
+
+Antes de la correccion, el HUD presentaba un problema visual en este entorno. Despues de modificar `HudLayoutService`, compilar y publicar nuevamente CoreVigil, el HUD se comprobo visualmente con resultado correcto en el mismo escenario.
+
+Esta validacion confirma el comportamiento corregido en el entorno probado, pero no sustituye las pruebas pendientes con varios monitores o DPI mixto.
+
 No ejecutado por limitacion del entorno:
 - varios monitores;
 - DPI mixto entre monitores;

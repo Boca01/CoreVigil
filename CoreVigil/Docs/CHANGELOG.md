@@ -75,6 +75,8 @@ No se asignan versiones historicas que no hayan sido definidas formalmente. Los 
 - Corregido el recorte prematuro de procesos que podia impedir que el Top 8 agrupado representara los grupos con mayor consumo real de las muestras disponibles.
 - Corregidas advertencias de nulabilidad en ProcessMonitor y en el ciclo de diagnostico de VigilUI sin suprimir CS8600 ni CS8602.
 - Corregido el comportamiento de Topmost del modo Mini al iniciar CoreVigil con Windows, evitando que el HUD quede detrás de otras aplicaciones hasta reactivar manualmente la persistencia en ventana.
+- Corregida la seleccion del perfil de layout para evitar aplicar nuevamente la escala DPI sobre el area util proporcionada por WPF.
+- Corregido el tamano de la ventana del HUD para derivarlo del contenido y sus margenes, validando posteriormente el resultado en 1920 x 1080 con escala de Windows al 125 %.
 
 ## Convenciones
 

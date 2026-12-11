@@ -4,6 +4,8 @@
 
 CoreVigil debe seguir siendo ligero, desacoplado y util como monitor permanente. Las nuevas funciones no deben convertir el HUD en un segundo Administrador de tareas completo.
 
+Las propuestas no aprobadas se conservan en `IDEAS.md`. Una idea registrada no forma parte automaticamente del roadmap: primero debe investigarse, evaluarse y aprobarse expresamente antes de convertirse en trabajo planificado.
+
 ## Estado actual
 
 La base funcional incluye:
