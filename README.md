@@ -43,7 +43,7 @@ El proyecto separa responsabilidades en las siguientes areas:
 - UI/: VigilUI y sus parciales para HUD, modos visuales, opacidad y persistencia.
 - CoreVigil.Tests/: pruebas automatizadas de logica determinista y contratos estables.
 
-Para mas detalle consulta CoreVigil/Docs/ARCHITECTURE.md.
+Para mas detalle consulta [ARCHITECTURE.md](CoreVigil/Docs/ARCHITECTURE.md).
 
 ## HUD
 
@@ -63,7 +63,7 @@ Las posiciones Full y Mini se guardan de forma independiente.
 
 La bandeja incluye la opcion `Opacidad...`. Abre un selector temporal con porcentaje y deslizador. El cambio se aplica en tiempo real al fondo de Full y Mini sin reducir la legibilidad de controles y textos. El selector puede moverse desde su cabecera y conserva tanto la opacidad elegida como su posicion personalizada.
 
-Consulta CoreVigil/Docs/HUD.md.
+Consulta [HUD.md](CoreVigil/Docs/HUD.md).
 
 ## Capturas
 
@@ -99,7 +99,7 @@ La linea base actual es de 43/43 pruebas correctas:
 
 Las pruebas de archivos utilizan rutas temporales para no modificar la configuracion ni los logs reales de CoreVigil.
 
-Consulta CoreVigil/Docs/TESTING.md.
+Consulta [TESTING.md](CoreVigil/Docs/TESTING.md).
 
 ## Compilacion y pruebas
 
@@ -121,22 +121,22 @@ La linea base validada al preparar la publicacion publica es de 43/43 pruebas co
 
 ## Documentacion
 
-- CoreVigil/Docs/ARCHITECTURE.md: arquitectura y responsabilidades.
-- CoreVigil/Docs/HUD.md: HUD Full, Mini, opacidad y persistencia visual.
-- CoreVigil/Docs/DIAGNOSTICS.md: diagnostico interno y logs.
-- CoreVigil/Docs/TESTING.md: validaciones manuales, prolongadas y automatizadas.
-- CoreVigil/Docs/MEJORAS_Y_DECISIONES.md: motivo de las mejoras, mutex, cancelacion, diagnostico y Alt+Tab.
-- CoreVigil/Docs/IDEAS.md: propuestas y oportunidades de mejora todavia no aprobadas para implementacion.
-- CoreVigil/Docs/ROADMAP.md: prioridades futuras.
-- CoreVigil/Docs/CHANGELOG.md: cambios notables bajo Keep a Changelog 1.1.0.
+- [ARCHITECTURE.md](CoreVigil/Docs/ARCHITECTURE.md): arquitectura y responsabilidades.
+- [HUD.md](CoreVigil/Docs/HUD.md): HUD Full, Mini, opacidad y persistencia visual.
+- [DIAGNOSTICS.md](CoreVigil/Docs/DIAGNOSTICS.md): diagnostico interno y logs.
+- [TESTING.md](CoreVigil/Docs/TESTING.md): validaciones manuales, prolongadas y automatizadas.
+- [MEJORAS_Y_DECISIONES.md](CoreVigil/Docs/MEJORAS_Y_DECISIONES.md): motivo de las mejoras, mutex, cancelacion, diagnostico y Alt+Tab.
+- [IDEAS.md](CoreVigil/Docs/IDEAS.md): propuestas y oportunidades de mejora todavia no aprobadas para implementacion.
+- [ROADMAP.md](CoreVigil/Docs/ROADMAP.md): prioridades futuras.
+- [CHANGELOG.md](CoreVigil/Docs/CHANGELOG.md): cambios notables bajo Keep a Changelog 1.1.0.
 
 ## Contribuciones
 
 Las contribuciones son bienvenidas.
 
-Antes de proponer cambios, consulta CONTRIBUTING.md para conocer los criterios de arquitectura, pruebas, documentacion y alcance del proyecto.
+Antes de proponer cambios, consulta [CONTRIBUTING.md](CONTRIBUTING.md) para conocer los criterios de arquitectura, pruebas, documentacion y alcance del proyecto.
 
-Los problemas de seguridad no deben publicarse con detalles explotables en issues o pull requests publicos. Consulta SECURITY.md.
+Los problemas de seguridad no deben publicarse con detalles explotables en issues o pull requests publicos. Consulta [SECURITY.md](SECURITY.md).
 
 ## Estado de validacion
 
@@ -154,4 +154,4 @@ La experiencia Mini se conserva deliberadamente como telemetria de un vistazo. N
 
 CoreVigil se distribuye bajo GNU General Public License v3.0 (GPLv3).
 
-Consulta LICENSE para los terminos completos y THIRD-PARTY-NOTICES.md para las dependencias y avisos de terceros identificados durante la preparacion del repositorio publico.
+Consulta [LICENSE](LICENSE) para los terminos completos y [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) para las dependencias y avisos de terceros identificados durante la preparacion del repositorio publico.

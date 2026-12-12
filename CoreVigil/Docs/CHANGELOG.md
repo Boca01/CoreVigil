@@ -45,6 +45,8 @@ No se asignan versiones historicas que no hayan sido definidas formalmente. Los 
 - Pruebas para mutex, cancelación de procesos, capacidad del búfer y cálculo/fallback de frecuencia.
 - Cuatro pruebas deterministas para el calculo de uso global de CPU.
 - Cinco pruebas deterministas adicionales para el calculo de CPU por proceso, ampliando ProcessMonitorTests a seis pruebas.
+- Documento CoreVigil/Docs/IDEAS.md con propuestas y oportunidades de mejora todavia no aprobadas para implementacion.
+- Capturas del HUD Full y Mini en el README (CoreVigil/Docs/Images/ModeFull.png y CoreVigil/Docs/Images/ModeMini.png).
 
 ### Changed
 
@@ -77,6 +79,8 @@ No se asignan versiones historicas que no hayan sido definidas formalmente. Los 
 - Corregido el comportamiento de Topmost del modo Mini al iniciar CoreVigil con Windows, evitando que el HUD quede detrás de otras aplicaciones hasta reactivar manualmente la persistencia en ventana.
 - Corregida la seleccion del perfil de layout para evitar aplicar nuevamente la escala DPI sobre el area util proporcionada por WPF.
 - Corregido el tamano de la ventana del HUD para derivarlo del contenido y sus margenes, validando posteriormente el resultado en 1920 x 1080 con escala de Windows al 125 %.
+- Corregidas las rutas de documentacion del README para apuntar a CoreVigil/Docs/.
+- Referencias de documentacion del README convertidas a enlaces clicables de Markdown.
 
 ## Convenciones
 
