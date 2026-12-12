@@ -4,9 +4,11 @@ Todos los cambios notables de CoreVigil se documentaran en este archivo.
 
 El formato esta basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
-No se asignan versiones historicas que no hayan sido definidas formalmente. Los cambios actuales permanecen en Unreleased hasta que se establezca una version del proyecto.
+No se asignan versiones historicas que no hayan sido definidas formalmente. La primera version formal del proyecto es la 1.0.0.
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-12
 
 ### Added
 
