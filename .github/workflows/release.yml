@@ -1,0 +1,73 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version, sin la v. Ejemplo: 1.0.0"
+        required: true
+        default: "1.0.0"
+  push:
+    branches: [master]
+    paths:
+      - ".github/workflows/release.yml"
+      - "RELEASE_NOTES.md"
+
+permissions:
+  contents: write
+
+env:
+  VERSION: ${{ inputs.version || '1.0.0' }}
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Pruebas
+        run: dotnet test CoreVigil.slnx -c Release
+
+      - name: Publicar
+        run: >
+          dotnet publish CoreVigil/CoreVigil.csproj
+          -c Release -r win-x64 --self-contained true
+          -o publish
+
+      - name: Verificar paquete
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "publish/CoreVigil.exe")) {
+            throw "No se encontro publish/CoreVigil.exe"
+          }
+          Copy-Item LICENSE publish/LICENSE
+          Get-ChildItem publish | Select-Object Name, Length
+
+      - name: Empaquetar
+        shell: pwsh
+        run: |
+          Compress-Archive -Path publish/* `
+            -DestinationPath "CoreVigil-v$env:VERSION-win-x64.zip" -Force
+
+      - name: Crear o actualizar release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v$env:VERSION"
+          $zip = "CoreVigil-v$env:VERSION-win-x64.zip"
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag $zip `
+              --title "CoreVigil $tag" `
+              --notes-file RELEASE_NOTES.md
+          } else {
+            gh release upload $tag $zip --clobber
+            gh release edit $tag `
+              --title "CoreVigil $tag" `
+              --notes-file RELEASE_NOTES.md
+          }
