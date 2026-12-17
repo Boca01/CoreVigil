@@ -240,7 +240,12 @@ namespace CoreVigil.Diagnostics
                     "IsManagedHeapReadingValid," +
                     "IsHudVisible," +
                     "IsTopmost," +
-                    "TrayState");
+                    "TrayState," +
+                    "SystemMemoryAvailableBytes," +
+                    "SystemMemoryCommittedBytes," +
+                    "SystemMemoryCommitLimitBytes," +
+                    "SystemPagesInputPerSecond," +
+                    "SystemMemoryTotalBytes");
             }
 
             foreach (RuntimeSample sample in samples)
@@ -282,7 +287,17 @@ namespace CoreVigil.Diagnostics
                         sample.IsTopmost
                             ? "true"
                             : "false",
-                        EscapeCsv(sample.TrayState));
+                        EscapeCsv(sample.TrayState),
+                        FormatNullableBytes(
+                            sample.SystemMemoryAvailableBytes),
+                        FormatNullableBytes(
+                            sample.SystemMemoryCommittedBytes),
+                        FormatNullableBytes(
+                            sample.SystemMemoryCommitLimitBytes),
+                        FormatNullableDouble(
+                            sample.SystemPagesInputPerSecond),
+                        FormatNullableBytes(
+                            sample.SystemMemoryTotalBytes));
 
                 await writer.WriteLineAsync(line);
             }
@@ -304,6 +319,22 @@ namespace CoreVigil.Diagnostics
             return value.ToString(
                 "F3",
                 CultureInfo.InvariantCulture);
+        }
+
+        private static string FormatNullableBytes(
+            ulong? value)
+        {
+            return value?.ToString(
+                CultureInfo.InvariantCulture)
+                ?? string.Empty;
+        }
+
+        private static string FormatNullableDouble(
+            double? value)
+        {
+            return value.HasValue
+                ? FormatDouble(value.Value)
+                : string.Empty;
         }
 
         private static string EscapeCsv(

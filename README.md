@@ -6,7 +6,7 @@ CoreVigil es un monitor ligero para Windows orientado a mostrar telemetria esenc
 
 CoreVigil ha completado su alcance funcional actual y se mantiene en modo mantenimiento.
 
-La linea base validada es de 43/43 pruebas automatizadas en verde, con compilacion final de 0 errores y 0 advertencias.
+La linea base validada es de 51/51 pruebas automatizadas en verde, con compilacion final de 0 errores y 0 advertencias.
 
 Las contribuciones son bienvenidas cuando resuelvan una necesidad concreta y mantengan el principio del proyecto: ofrecer telemetria esencial de forma ligera, desacoplada y sin convertir el HUD en un segundo Administrador de tareas.
 
@@ -15,7 +15,7 @@ Las contribuciones son bienvenidas cuando resuelvan una necesidad concreta y man
 CoreVigil dispone actualmente de:
 - Monitorizacion global de CPU.
 - Frecuencia dinamica estimada del procesador.
-- Uso de RAM.
+- Uso de RAM y detalle bajo demanda de memoria disponible y compromiso reportado por Windows.
 - Uptime del sistema y de la aplicacion.
 - Top 8 de procesos por consumo reciente de CPU.
 - Vista de procesos INDIVIDUAL y AGRUPAR por nombre exacto.
@@ -30,7 +30,8 @@ CoreVigil dispone actualmente de:
 - Inicio automatico configurable con Windows.
 - Instancia unica de la aplicacion.
 - Diagnostico interno con sesiones CSV.
-- Proyecto de pruebas automatizadas con linea base de 43/43 pruebas en verde.
+- Diagnóstico optativo con memoria disponible, compromiso/límite y actividad Pages Input/sec para análisis posterior.
+- Proyecto de pruebas automatizadas con linea base de 51/51 pruebas en verde.
 
 ## Arquitectura
 
@@ -81,21 +82,23 @@ El modo Mini conserva CPU y RAM en una presentacion compacta para telemetria de 
 
 ## Diagnostico interno
 
-El diagnostico puede activarse desde la bandeja. Registra muestras de ejecucion en CSV para observar el coste propio de CoreVigil y detectar tendencias antes de optimizar.
+El diagnostico puede activarse desde la bandeja. Registra muestras de ejecucion en CSV para observar el coste propio de CoreVigil y detectar tendencias antes de optimizar. También registra memoria física total/disponible, compromiso/límite reportados por Windows y `Pages Input/sec` si PDH ofrece el contador; estas señales no determinan por sí solas presión de memoria.
 
 Las pruebas prolongadas Full y Mini fueron completadas y analizadas. No mostraron evidencia clara de fugas ni degradacion progresiva. La estrategia vigente sigue siendo medir primero y optimizar solo cuando exista evidencia.
 
 ## Pruebas automatizadas
 
-La linea base actual es de 43/43 pruebas correctas:
+La linea base actual es de 51/51 pruebas correctas:
 - 8 de agrupacion de procesos;
 - 6 de persistencia de preferencias del HUD;
 - 4 de invariantes del diagnostico runtime;
-- 10 de escritura CSV, reintento, limite de buffer y retencion de logs;
+- 11 de escritura CSV, reintento, limite de buffer y retencion de logs;
 - 1 de propiedad del mutex de instancia unica;
 - 6 de cancelacion y calculo de CPU del monitor de procesos;
 - 4 del calculo y fallback de frecuencia de CPU.
-- 4 del calculo de uso global de CPU.
+- 4 del calculo de uso global de CPU;
+- 4 de cálculos del snapshot RAM;
+- 3 de validación del contador PDH de páginas.
 
 Las pruebas de archivos utilizan rutas temporales para no modificar la configuracion ni los logs reales de CoreVigil.
 
@@ -117,7 +120,7 @@ dotnet build
 
 dotnet test
 
-La linea base validada al preparar la publicacion publica es de 43/43 pruebas correctas.
+La linea base actual es de 51/51 pruebas correctas.
 
 ## Documentacion
 
@@ -142,7 +145,7 @@ Los problemas de seguridad no deben publicarse con detalles explotables en issue
 
 El HUD Full y Mini, la persistencia independiente de posiciones, el cambio de modos, el Top 8 revisado, la ocultacion de Mini en la barra de tareas y el control persistente de opacidad han sido validados manualmente.
 
-Las pruebas prolongadas Full y Mini tambien fueron completadas y analizadas. Full aparece y Mini queda excluido de Alt+Tab segun la validacion manual del usuario. La Prioridad 1 de observabilidad y pruebas automatizadas queda completada con una linea base de 38/38 pruebas en verde.
+Las pruebas prolongadas Full y Mini tambien fueron completadas y analizadas. Full aparece y Mini queda excluido de Alt+Tab segun la validacion manual del usuario. La linea base automatizada actual es de 43/43 pruebas en verde.
 
 La Prioridad 2 de robustez de procesos queda completada y la linea base global actual es de 43/43 pruebas en verde.
 

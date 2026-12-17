@@ -8,6 +8,15 @@ No se asignan versiones historicas que no hayan sido definidas formalmente. La p
 
 ## [Unreleased]
 
+### Added
+
+- Detalle RAM bajo demanda en el HUD Full con memoria física disponible y compromiso/límite reportados por Windows.
+- Diagnóstico optativo de RAM total/disponible, compromiso/límite y `Pages Input/sec` cuando PDH ofrece el contador.
+
+### Fixed
+
+- Estado de pruebas del README sincronizado con la línea base actual de 51/51.
+
 ## [1.0.0] - 2026-12-12
 
 ### Added

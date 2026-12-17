@@ -18,7 +18,13 @@ La telemetria registrada incluye datos destinados a observar, entre otros aspect
 - estado Topmost;
 - estado del icono de bandeja;
 - intervalo de muestreo;
-- datos del sistema observados que permitan contextualizar la sesion.
+- memoria física total y disponible;
+- memoria comprometida y límite reportados por Windows;
+- páginas de entrada por segundo (`Pages Input/sec`) cuando PDH lo permita.
+
+El contador `Pages Input/sec` mide lecturas de páginas desde almacenamiento para resolver fallos de página graves. Puede incluir lecturas de archivos mapeados; no equivale exclusivamente a actividad del archivo de paginación ni demuestra presión de memoria por sí solo. La lectura inicial y los valores no disponibles se escriben como campos CSV vacíos. Este contador solo se activa junto con el diagnóstico optativo.
+
+Los valores de compromiso se conservan tal como los reporta `GlobalMemoryStatusEx` al proceso. El compromiso elevado tampoco demuestra por sí solo presión física.
 
 ### RuntimeDiagnosticsService
 
@@ -29,6 +35,8 @@ Captura las muestras de diagnostico de la propia aplicacion.
 Acumula y escribe muestras en sesiones CSV.
 
 El flujo vigente realiza flush periodico y un flush final al detener el diagnostico limpiamente. El diagnostico mantiene sesiones CSV separadas y aplica la politica de retencion configurada para los logs.
+
+Las nuevas columnas RAM se añaden al final del CSV para conservar el orden de las columnas existentes: `SystemMemoryAvailableBytes`, `SystemMemoryCommittedBytes`, `SystemMemoryCommitLimitBytes`, `SystemPagesInputPerSecond` y `SystemMemoryTotalBytes`. La memoria disponible puede normalizarse con `SystemMemoryAvailableBytes / SystemMemoryTotalBytes`.
 
 ## Activacion
 

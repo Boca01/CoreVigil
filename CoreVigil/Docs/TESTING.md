@@ -8,9 +8,9 @@ La validacion manual no se considera equivalente a una suite automatizada. Ambos
 
 ## Linea base automatizada
 
-Estado actual validado: 43 de 43 pruebas correctas.
+Estado actual validado: 51 de 51 pruebas correctas.
 
-Las pruebas viven en el proyecto CoreVigil.Tests y actualmente se organizan en ocho suites:
+Las pruebas viven en el proyecto CoreVigil.Tests y actualmente se organizan en diez suites:
 
 ### ProcessGroupingServiceTests - 8 pruebas
 
@@ -41,12 +41,13 @@ Las pruebas utilizan rutas temporales aisladas. El servicio mantiene el construc
 Protege invariantes publicos y estables:
 - primera muestra con intervalo y CPU propia en cero;
 - conservacion de los valores recibidos en RuntimeSample;
+- conservacion de la disponibilidad RAM, compromiso/límite y Pages Input/sec;
 - CPU propia dentro del rango de 0 a 100 %;
 - coherencia de IsManagedHeapReadingValid con ManagedHeapBytes.
 
 No se exigen valores exactos dependientes de carga, reloj o hardware.
 
-### RuntimeLogWriterTests - 10 pruebas
+### RuntimeLogWriterTests - 11 pruebas
 
 Protege:
 - FlushAsync sin muestras no crea archivo;
@@ -59,6 +60,7 @@ Protege:
 - conservacion de logs recientes;
 - limite agregado de 25 MB eliminando primero el log mas antiguo.
 - limite de 10.000 muestras en memoria y contador de descartes de las mas antiguas.
+- serialización de las nuevas columnas RAM y campos vacíos cuando la lectura no está disponible.
 
 Las pruebas se ejecutan sobre carpetas temporales y no utilizan los logs reales de CoreVigil.
 
@@ -92,7 +94,17 @@ Protege:
 - retorno de 100 % cuando no existe tiempo idle;
 - proteccion contra un resultado negativo cuando idle supera al tiempo total.
 
+### MemorySnapshotTests - 4 pruebas
+
+Protege el cálculo de memoria comprometida, las conversiones a GB y los límites ante valores incoherentes.
+
+### PagingActivityMonitorTests - 3 pruebas
+
+Protege la aceptación de estados PDH válidos y el rechazo de estados inválidos, valores no finitos o negativos.
+
 ## Validaciones manuales realizadas
+
+El usuario confirmó la visualización del detalle RAM bajo demanda. La recopilación de `Pages Input/sec` requiere una sesión con el diagnóstico optativo habilitado; la disponibilidad del contador depende de Windows.
 
 ### Ventana y ciclo de vida
 

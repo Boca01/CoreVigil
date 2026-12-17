@@ -241,6 +241,7 @@ namespace CoreVigil.ViewModels
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(MemoryUsageText));
                 OnPropertyChanged(nameof(MemoryUsagePercentText));
+                OnPropertyChanged(nameof(MemoryDetailsText));
             }
         }
 
@@ -254,6 +255,15 @@ namespace CoreVigil.ViewModels
             MemorySnapshot is null
                 ? "0.0 %"
                 : $"{MemorySnapshot.UsagePercent:F1} %";
+
+        public string MemoryDetailsText =>
+            MemorySnapshot is null
+                ? "Datos de memoria no disponibles."
+                : $"Disponible: {MemorySnapshot.AvailableGigabytes:F2} GB\n" +
+                  $"Comprometida: {MemorySnapshot.CommittedGigabytes:F2} / " +
+                  $"{MemorySnapshot.CommitLimitGigabytes:F2} GB\n" +
+                  "Compromiso y límite reportados por Windows; no indican " +
+                  "por sí solos presión de memoria.";
 
         public async Task StartMonitoringAsync(
             CancellationToken cancellationToken = default)

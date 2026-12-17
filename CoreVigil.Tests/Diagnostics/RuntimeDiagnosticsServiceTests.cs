@@ -1,4 +1,5 @@
 ﻿using CoreVigil.Diagnostics;
+using CoreVigil.Core.Models;
 
 namespace CoreVigil.Tests.Diagnostics
 {
@@ -51,6 +52,15 @@ namespace CoreVigil.Tests.Diagnostics
             TimeSpan expectedUptime =
                 TimeSpan.FromHours(2);
 
+            var expectedMemorySnapshot =
+                new MemorySnapshot
+                {
+                    TotalBytes = 16_000,
+                    AvailableBytes = 1_000,
+                    CommitLimitBytes = 8_000,
+                    AvailableCommitBytes = 3_000
+                };
+
             RuntimeSample sample =
                 service.Capture(
                     applicationUptime:
@@ -66,7 +76,11 @@ namespace CoreVigil.Tests.Diagnostics
                     isTopmost:
                         true,
                     trayState:
-                        "Medium");
+                        "Medium",
+                    memorySnapshot:
+                        expectedMemorySnapshot,
+                    systemPagesInputPerSecond:
+                        128.5);
 
             Assert.Equal(
                 expectedUptime,
@@ -86,6 +100,26 @@ namespace CoreVigil.Tests.Diagnostics
                 68.25,
                 sample.SystemMemoryPercent,
                 precision: 6);
+
+            Assert.Equal(
+                1_000UL,
+                sample.SystemMemoryAvailableBytes);
+
+            Assert.Equal(
+                16_000UL,
+                sample.SystemMemoryTotalBytes);
+
+            Assert.Equal(
+                5_000UL,
+                sample.SystemMemoryCommittedBytes);
+
+            Assert.Equal(
+                8_000UL,
+                sample.SystemMemoryCommitLimitBytes);
+
+            Assert.Equal(
+                128.5,
+                sample.SystemPagesInputPerSecond);
 
             Assert.True(
                 sample.IsHudVisible);

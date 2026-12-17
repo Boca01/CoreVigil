@@ -31,6 +31,9 @@ namespace CoreVigil.UI
         private RuntimeLogWriter?
             _runtimeLogWriter;
 
+        private PagingActivityMonitor?
+            _pagingActivityMonitor;
+
         private CancellationTokenSource?
             _diagnosticsCancellation;
         private readonly StartupService _startupService;
@@ -163,7 +166,12 @@ namespace CoreVigil.UI
                             IsVisible &&
                                 WindowState != WindowState.Minimized,
                             Topmost,
-                            _trayIconService.CurrentState.ToString());
+                            _trayIconService.CurrentState.ToString(),
+                            memorySnapshot:
+                                _viewModel.MemorySnapshot,
+                            systemPagesInputPerSecond:
+                                _pagingActivityMonitor?
+                                    .GetPagesInputPerSecond());
 
                     if (runtimeLogWriter.Add(sample))
                     {
@@ -222,6 +230,9 @@ namespace CoreVigil.UI
 
             try
             {
+                _pagingActivityMonitor =
+                    new PagingActivityMonitor();
+
                 _runtimeDiagnosticsService =
                     new RuntimeDiagnosticsService();
 
@@ -261,6 +272,9 @@ namespace CoreVigil.UI
 
                 _runtimeDiagnosticsService?.Dispose();
                 _runtimeDiagnosticsService = null;
+
+                _pagingActivityMonitor?.Dispose();
+                _pagingActivityMonitor = null;
 
                 _diagnosticsCancellation?.Dispose();
                 _diagnosticsCancellation = null;
@@ -323,9 +337,11 @@ namespace CoreVigil.UI
             finally
             {
                 _runtimeDiagnosticsService?.Dispose();
+                _pagingActivityMonitor?.Dispose();
                 diagnosticsCancellation.Dispose();
 
                 _runtimeDiagnosticsService = null;
+                _pagingActivityMonitor = null;
                 _diagnosticsCancellation = null;
                 _diagnosticsTask = null;
 

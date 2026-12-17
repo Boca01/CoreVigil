@@ -22,7 +22,7 @@ La base funcional incluye:
 - bandeja y autoinicio;
 - instancia unica;
 - diagnostico interno;
-- proyecto CoreVigil.Tests con linea base de 43 pruebas automatizadas.
+- proyecto CoreVigil.Tests con linea base actual de 51 pruebas automatizadas.
 
 ## Prioridad 0 - Validacion principal completada
 

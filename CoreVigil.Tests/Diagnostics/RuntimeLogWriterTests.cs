@@ -78,11 +78,16 @@ namespace CoreVigil.Tests.Diagnostics
                     "IsManagedHeapReadingValid," +
                     "IsHudVisible," +
                     "IsTopmost," +
-                    "TrayState",
+                    "TrayState," +
+                    "SystemMemoryAvailableBytes," +
+                    "SystemMemoryCommittedBytes," +
+                    "SystemMemoryCommitLimitBytes," +
+                    "SystemPagesInputPerSecond," +
+                    "SystemMemoryTotalBytes",
                     lines[0]);
 
                 Assert.EndsWith(
-                    ",Low",
+                    ",Low,12345,67890,98765,12.500,131072",
                     lines[1]);
             }
             finally
@@ -130,7 +135,7 @@ namespace CoreVigil.Tests.Diagnostics
                     lines.Length);
 
                 Assert.EndsWith(
-                    ",Low",
+                    ",Low,12345,67890,98765,12.500,131072",
                     lines[1]);
             }
             finally
@@ -140,6 +145,40 @@ namespace CoreVigil.Tests.Diagnostics
                     File.Delete(directory);
                 }
 
+                DeleteTemporaryDirectory(
+                    directory);
+            }
+        }
+
+        [Fact]
+        public async Task FlushAsync_ConMetricasOpcionalesNoDisponibles_DejaCamposVacios()
+        {
+            string directory =
+                CreateTemporaryDirectory();
+
+            try
+            {
+                var writer =
+                    new RuntimeLogWriter(
+                        directory);
+
+                writer.Add(
+                    CreateSample(
+                        trayState: "Low",
+                        includeMemoryMetrics: false));
+
+                await writer.FlushAsync();
+
+                string[] lines =
+                    await File.ReadAllLinesAsync(
+                        writer.LogPath);
+
+                Assert.EndsWith(
+                    ",Low,,,,,",
+                    lines[1]);
+            }
+            finally
+            {
                 DeleteTemporaryDirectory(
                     directory);
             }
@@ -305,7 +344,7 @@ namespace CoreVigil.Tests.Diagnostics
                         writer.LogPath);
 
                 Assert.EndsWith(
-                    ",\"Estado,\"\"Especial\"\"\"",
+                    ",\"Estado,\"\"Especial\"\"\",12345,67890,98765,12.500,131072",
                     lines[1]);
             }
             finally
@@ -482,7 +521,8 @@ namespace CoreVigil.Tests.Diagnostics
         }
 
         private static RuntimeSample CreateSample(
-            string trayState)
+            string trayState,
+            bool includeMemoryMetrics = true)
         {
             return new RuntimeSample
             {
@@ -511,6 +551,31 @@ namespace CoreVigil.Tests.Diagnostics
 
                 SystemMemoryPercent =
                     63.125,
+
+                SystemMemoryAvailableBytes =
+                    includeMemoryMetrics
+                        ? 12345UL
+                        : null,
+
+                SystemMemoryTotalBytes =
+                    includeMemoryMetrics
+                        ? 131072UL
+                        : null,
+
+                SystemMemoryCommittedBytes =
+                    includeMemoryMetrics
+                        ? 67890UL
+                        : null,
+
+                SystemMemoryCommitLimitBytes =
+                    includeMemoryMetrics
+                        ? 98765UL
+                        : null,
+
+                SystemPagesInputPerSecond =
+                    includeMemoryMetrics
+                        ? 12.5
+                        : null,
 
                 CoreVigilCpuPercent =
                     0.5,

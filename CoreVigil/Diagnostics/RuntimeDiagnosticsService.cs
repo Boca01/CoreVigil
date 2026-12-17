@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using CoreVigil.Core.Models;
 
 namespace CoreVigil.Diagnostics
 {
@@ -27,7 +28,9 @@ namespace CoreVigil.Diagnostics
             double systemMemoryPercent,
             bool isHudVisible,
             bool isTopmost,
-            string trayState)
+            string trayState,
+            MemorySnapshot? memorySnapshot = null,
+            double? systemPagesInputPerSecond = null)
         {
             _currentProcess.Refresh();
 
@@ -80,6 +83,21 @@ namespace CoreVigil.Diagnostics
 
                 SystemMemoryPercent =
                     systemMemoryPercent,
+
+                SystemMemoryAvailableBytes =
+                    memorySnapshot?.AvailableBytes,
+
+                SystemMemoryTotalBytes =
+                    memorySnapshot?.TotalBytes,
+
+                SystemMemoryCommittedBytes =
+                    memorySnapshot?.CommittedBytes,
+
+                SystemMemoryCommitLimitBytes =
+                    memorySnapshot?.CommitLimitBytes,
+
+                SystemPagesInputPerSecond =
+                    systemPagesInputPerSecond,
 
                 CoreVigilCpuPercent =
                     coreVigilCpuPercent,

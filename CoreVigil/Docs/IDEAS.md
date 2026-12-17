@@ -18,6 +18,8 @@ Registrar una idea aqui no promete su implementacion, no modifica el estado func
 
 Estado: CAPTURADA.
 
+Avance: el diagnóstico optativo registra memoria física total/disponible, compromiso/límite reportados por Windows y `Pages Input/sec` cuando el contador PDH está disponible. Aún no se calcula ni muestra un estado de presión RAM; primero se deben analizar sesiones reales y definir criterios verificables.
+
 ### Problema u oportunidad
 
 El HUD muestra el porcentaje de RAM, pero ese valor aislado no siempre permite distinguir entre uso normal, presion sostenida de memoria y una situacion realmente critica.
@@ -38,6 +40,8 @@ Tambien se puede evaluar que la barra cambie gradualmente de color o incorpore u
 ## 2. Informacion avanzada de RAM
 
 Estado: CAPTURADA.
+
+Avance: el HUD Full muestra bajo demanda la memoria física disponible y el compromiso/límite reportados por Windows. La idea permanece abierta para investigar presión sostenida, tendencia y datos de módulos; esos aspectos no están implementados.
 
 ### Propuesta
 

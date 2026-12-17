@@ -30,6 +30,8 @@ El modo Full muestra:
 - Top 8.
 - Modos AGRUPAR e INDIVIDUAL.
 
+El icono de información junto al resumen RAM muestra, bajo demanda, la memoria física disponible y la memoria comprometida con su límite según Windows. Estos valores no constituyen por sí solos una medida de presión de memoria.
+
 ### Actividad CPU
 
 La seccion puede expandirse o contraerse.

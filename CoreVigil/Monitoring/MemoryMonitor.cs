@@ -30,6 +30,8 @@ namespace CoreVigil.Monitoring
             {
                 TotalBytes = memoryStatus.ullTotalPhys,
                 AvailableBytes = memoryStatus.ullAvailPhys,
+                CommitLimitBytes = memoryStatus.ullTotalPageFile,
+                AvailableCommitBytes = memoryStatus.ullAvailPageFile,
                 UsagePercent = memoryStatus.dwMemoryLoad,
                 Timestamp = DateTime.Now
             };

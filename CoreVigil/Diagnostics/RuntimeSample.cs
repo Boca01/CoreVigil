@@ -18,6 +18,16 @@
 
         public double SystemMemoryPercent { get; init; }    
 
+        public ulong? SystemMemoryAvailableBytes { get; init; }
+
+        public ulong? SystemMemoryTotalBytes { get; init; }
+
+        public ulong? SystemMemoryCommittedBytes { get; init; }
+
+        public ulong? SystemMemoryCommitLimitBytes { get; init; }
+
+        public double? SystemPagesInputPerSecond { get; init; }
+
         public double CoreVigilCpuPercent { get; init; }
 
         public long WorkingSetBytes { get; init; }
